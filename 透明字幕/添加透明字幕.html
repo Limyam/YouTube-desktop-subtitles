@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>透明字幕 · 添加 YouTube 书签</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f4;color:#193830;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(810px,92%);margin:clamp(20px,4vh,48px) auto 35px}
+header,.item,.top,.actions,.button{display:flex;align-items:center}
+header,.top{justify-content:space-between;gap:10px}
+header{font-weight:600;font-size:15px}
+.logo{font:700 14px/30px Arial;display:inline-block;text-align:center;color:#edfff6;background:#165845;width:33px;height:31px;border-radius:8px;margin-right:10px}
+header span:last-child{font-size:13px;color:#546d64;font-weight:400}
+h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.6px;line-height:1.3;margin:21px 0 5px}
+p{margin:0;color:#52675f;font-size:14px}
+.lead{font-size:15px}
+.preview{margin:19px 0;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse 72% 80% at 90% 90%,#ded8c3,transparent),linear-gradient(145deg,#cce4dd,#e2ede6 52%,#ecebdc);color:#132028;position:relative}
+.preview.dark{background:linear-gradient(140deg,#34485a,#1c282b 59%,#243932);color:white}
+.preview::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 8% 195%,transparent 0 21px,#ffffff40 22px,transparent 23px 35px);opacity:.62;pointer-events:none}
+.top{padding:12px 16px 0;font-size:12px;position:relative}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+#theme{border:1px solid #47615950;background:#ffffff27;border-radius:20px;padding:3px 11px}
+#theme:hover{background:#ffffff52}
+.cues{display:flex;align-items:center;flex-direction:column;text-align:center;position:relative;margin:3px auto 0}
+.en{font-size:21px;line-height:1.4;font-weight:600;opacity:.68}
+.zh{font-size:18px;filter:blur(4.1px);opacity:.56;line-height:1.65;transition:filter .15s,opacity .15s;cursor:help;user-select:none}
+.zh:is(:hover,:focus-visible){filter:none;opacity:.95}
+.try{font-size:12px;text-align:center;opacity:.76;padding:12px 10px 13px}
+.steps{background:white;border:1px solid #dbe6df;padding:0 23px;border-radius:18px}
+.item{gap:15px;padding:16px 0;align-items:flex-start}
+.item+.item{border-top:1px solid #e8eee9}
+.num{font:600 14px/29px Arial;background:#e9f5ee;color:#176048;min-width:29px;text-align:center;border-radius:50%}
+h2{font-size:17px;line-height:1.55;margin:0 0 3px}
+.copy{flex:1;min-width:0}
+kbd{font:13px "Segoe UI",sans-serif;padding:1px 5px;border-radius:5px;border:1px solid #c5d2ca;background:#f5f8f6;white-space:nowrap}
+.actions{gap:7px;flex-direction:column}
+.button{color:#fff;gap:7px;padding:11px 18px 11px 14px;background:#0c634a;font-size:16px;cursor:grab;text-decoration:none;font-weight:600;border-radius:10px}
+.button:hover{background:#114934}
+.button:active{cursor:grabbing}
+.button svg{pointer-events:none}
+.link,a{color:#186548}
+.link{text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#msg:not(:empty){font-size:14px;margin-top:10px;color:#0c6249}
+details{margin:13px 4px 0}
+summary{font-size:14px;font-weight:600;cursor:pointer;width:fit-content}
+details p{margin:5px 0 7px}
+textarea{width:100%;height:70px;resize:vertical;border:1px solid #cbd8d0;border-radius:8px;padding:10px}
+footer{color:#52665d;font-size:13px;line-height:1.8;margin:13px 4px}
+@media(max-width:650px){.item{flex-wrap:wrap;gap:10px}.actions{flex-direction:row;gap:15px;margin-left:39px}.steps{padding:0 13px}header span:last-child{font-size:11px}.lead{font-size:14px}}
+</style>
+<main>
+<header><div><b class="logo">CC</b>透明字幕</div><span>Windows · Chrome / Edge</span></header>
+<h1>桌面只留两行字幕</h1>
+<p class="lead">继续用 YouTube 和沉浸式翻译。视频在后台播放，字幕悬浮在其他窗口上方。</p>
+<section class="preview" id="preview">
+  <div class="top"><span>悬停效果预览</span><button id="theme">换深色背景</button></div>
+  <div class="cues"><div class="en">Please pass the salt.</div><div class="zh" tabindex="0">请把盐递给我。</div></div>
+  <div class="try">把鼠标移到中文上看译文，移开后重新模糊。</div>
+</section>
+<section class="steps">
+  <div class="item">
+    <div class="num">1</div>
+    <div class="copy">
+      <h2>双击同一文件夹里的「透明字幕.exe」</h2>
+      <p>打开后，屏幕下方会短暂显示提示。工具会留在任务栏右下角的托盘里。每次使用前先启动它。</p>
+    </div>
+  </div>
+  <div class="item">
+    <div class="num">2</div>
+    <div class="copy">
+      <h2>把绿色按钮拖到浏览器书签栏</h2>
+      <p>第一次使用时添加一次即可。按 <kbd>Ctrl + Shift + B</kbd> 可显示书签栏。请用新版「透明字幕」书签，旧版「桌面字幕」会弹出带网址栏的小窗。</p>
+      <div id="msg" role="status"></div>
+    </div>
+    <div class="actions">
+      <a id="bookmark" class="button" draggable="true" href="#" title="透明字幕"><svg width="13" height="19" viewBox="0 0 13 19" fill="#b1ddc9"><circle cx="4" cy="4" r="1.4"/><circle cx="10" cy="4" r="1.4"/><circle cx="4" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="4" cy="16" r="1.4"/><circle cx="10" cy="16" r="1.4"/></svg>透明字幕</a>
+      <button class="link" id="manual">手动添加书签</button>
+    </div>
+  </div>
+  <div class="item">
+    <div class="num">3</div>
+    <div class="copy">
+      <h2>播放 YouTube，点书签栏里的「透明字幕」</h2>
+      <p>先确认视频里已经显示英文和中文。首次连接可能会询问是否允许 YouTube 访问本机应用。只有同意该站点的相应权限后才能连接。连接后可以切到其他软件，保留视频标签页播放即可。</p>
+    </div>
+  </div>
+  <div class="item">
+    <div class="num">4</div>
+    <div class="copy">
+      <h2>拖英文换位置，鼠标移到中文上看译文</h2>
+      <p>在字幕上滚动滚轮调字号，按住 <kbd>Ctrl</kbd> 滚动调透明度。右键字幕可换深浅字色、调宽度或退出。单击托盘图标可暂时隐藏，再次单击恢复。</p>
+    </div>
+  </div>
+</section>
+<details id="how"><summary>拖不进书签栏时，怎样手动添加？</summary>
+<p>点下方按钮选中书签地址，再按 <kbd>Ctrl + C</kbd>。右键书签栏空白处，选择添加网页或添加页面，名称填「透明字幕」，网址填入复制的完整地址并保存。请只将它用作书签。</p>
+<button class="link" id="select">选中书签地址</button>
+<textarea id="address" aria-label="透明字幕书签地址" readonly spellcheck="false"></textarea>
+</details>
+<details><summary>如果没看到字幕，可以这样检查</summary>
+<p>找一下系统托盘里的绿色双线图标，可能在上箭头菜单内。右键选择「预览字幕 8 秒」查看效果。字体太淡时，换一种字色或提高不透明度。若位置超出屏幕，选「移回主屏幕下方」。</p>
+<p>请核对视频正在播放，语言是英语，沉浸式翻译已选择双语模式和中文目标语言。确保书签和程序来自同一份文件。刷新视频页后需要重新点书签。浏览器或单位策略不允许本机连接时，请沿用旧版。</p>
+</details>
+<footer>再次点击新书签即可断开。右键托盘图标选择「退出透明字幕」可关闭工具。书签只向本机 127.0.0.1 发送当前字幕和连接状态，工具不录音、不保存字幕。浏览器的<a href="https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access" target="_blank" rel="noreferrer">本机访问权限</a>授予 YouTube 站点，范围可能涵盖其他本机服务。</footer>
+</main>
+<script>
+async function quietCaptions() {
+  const D=document, W=window, key=Symbol.for('cn.yt.quietcaption.v1');
+  if(!/^https:\/\/(?:www\.|m\.)?youtube\.com$/.test(location.origin)) {
+    alert('请打开 YouTube 视频，显示沉浸式翻译的双语字幕，再点「透明字幕」。');
+    return;
+  }
+  function tip(msg,action) {
+    const id='quiet-caption-hint';
+    D.getElementById(id)?.remove();
+    const node=D.createElement(action?'button':'div');
+    node.id=id;
+    node.className='notranslate imt-notranslate';
+    node.textContent=msg;
+    node.style.cssText='position:fixed;bottom:12%;left:50%;transform:translateX(-50%);max-width:80vw;padding:10px 16px;background:#203730;color:white;font:14px/1.6 system-ui;z-index:2147483647;border:0;border-radius:8px;box-shadow:0 3px 12px #0003;cursor:pointer';
+    node.onclick=()=>{node.remove();if(action)action()};
+    (D.fullscreenElement||D.body).append(node);
+    W.setTimeout(()=>node.remove(),action?30000:4800);
+  }
+  if(typeof W[key]==='function'){W[key]();return}
+  const player=()=>D.getElementById('movie_player')||D.querySelector('.html5-video-player');
+  if(!player()?.querySelector('video')) {tip('请先在 YouTube 视频页开始播放。');return}
+  const url='http://127.0.0.1:43671/caption/b1d515a48f00486e2665889ebe1f3953f924';
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  let seq=0, connected=false, finished=false, busy=false, root=null, timer, started, last=0, failures=0;
+  let current=null,sent=null,ever=false,reminded=false;
+  const watch=new MutationObserver(read);
+  async function submit(kind,a='',b='') {
+    const opt={method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:[kind,id,seq++,a,b].join('\n'),mode:'cors',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',cache:'no-store',keepalive:kind==='stop'};
+    const ctl=new AbortController();
+    opt.signal=ctl.signal;
+    const timeout=W.setTimeout(()=>ctl.abort(),kind==='open'?55000:4500);
+    try {
+      let req;
+      try {req=new Request(url,{...opt,targetAddressSpace:'loopback'})}
+      catch {req=new Request(url,opt)}
+      const r=await W.fetch(req);
+      if(!r.ok)throw Error();
+      return await r.text();
+    }finally{W.clearTimeout(timeout)}
+  }
+  function stop(mode='button') {
+    if(finished)return;
+    finished=true;
+    if(W[key]===stop)delete W[key];
+    watch.disconnect();W.clearInterval(timer);
+    W.removeEventListener('pagehide',away);
+    if(connected && mode!=='lost' && mode!=='switched')submit('stop').catch(()=>{});
+    if(mode==='button')tip('已停止发送字幕。');
+    if(mode==='lost')tip('与透明字幕的连接已断开。请打开桌面工具，再点一次书签。');
+  }
+  function away(){stop('away')}
+  function clean(t) {return t.replace(/[\u200B\uFEFF]/g,'').replace(/\s+/g,' ').trim().slice(0,640)}
+  const get=(base,sel)=>clean(Array.from(base.querySelectorAll(sel)).filter(x=>!x.hidden&&!x.querySelector('[data-immersive-subtitle-error]')).map(x=>x.innerText||x.textContent||'').join(' '));
+  async function send() {
+    if(finished||busy||!connected||!current)return;
+    const change=current!==sent;
+    if(!change && Date.now()-last<4800)return;
+    busy=true;
+    const snapshot=current;
+    try {
+      const result=await (change?submit('line',...snapshot):submit('ping'));
+      if(result==='replaced'){stop('switched');return}
+      if(result!=='ok')throw Error();
+      sent=snapshot;last=Date.now();failures=0;
+    }catch{
+      if(++failures>=3){stop('lost');return}
+    }finally{busy=false}
+    if(!finished && !failures && sent!==current)send();
+  }
+  function read() {
+    if(finished||!connected)return;
+    const p=player(), host=p?.querySelector('#immersive-translate-caption-window')||D.getElementById('immersive-translate-caption-window');
+    const area=host?.shadowRoot||host||p?.querySelector('.imt-caption-window,.ytp-caption-window-container')||null;
+    if(area!==root){
+      watch.disconnect();root=area;
+      if(root)watch.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+    }
+    let a='',b='';
+    if(area && p && !p.classList.contains('ad-showing') && !host?.hidden) {
+      a=get(area,'.source-cue');b=get(area,'.target-cue');
+      if(!a){
+        const nodes=p.querySelectorAll('.ytp-caption-window-container .caption-visual-line');
+        const rows=Array.from(nodes).flatMap(n=>(n.innerText||n.textContent||'').split(/\n+/)).map(clean).filter(Boolean);
+        a=clean(rows.filter(s=>!/\p{Script=Han}/u.test(s)).join(' '));
+        if(!host&&!b)b=clean(rows.filter(s=>/\p{Script=Han}/u.test(s)).join(' '));
+      }
+      if(a===b)a='';
+    }
+    if(b)ever=true;
+    if(!ever&&!reminded&&Date.now()-started>12000&&!D.hidden&&!p?.querySelector('video')?.paused){
+      reminded=true;tip('尚未读到中文，请在播放器里开启沉浸式翻译的双语字幕。');
+    }
+    if(!current||current[0]!==a||current[1]!==b)current=[a,b];
+    send();
+  }
+  W[key]=stop;
+  W.addEventListener('pagehide',away,{once:true});
+  try {
+    const result=await submit('open');
+    if(finished){if(result==='ready')submit('stop').catch(()=>{});return}
+    if(result!=='ready')throw Error();
+    connected=true;started=Date.now();
+    timer=W.setInterval(read,420);
+    read();
+    tip('透明字幕已连接。再次点击书签即可断开。');
+  }catch{
+    if(finished)return;
+    stop('failed');
+    tip('未连接。请先运行「透明字幕.exe」，确认浏览器允许访问本机应用。点这里重试。',quietCaptions);
+  }
+}
+const el=id=>document.getElementById(id);
+const address='javascript:'+encodeURIComponent('void ('+quietCaptions.toString().replace(/\s*\r?\n\s*/g,' ')+')()');
+el('bookmark').href=el('address').value=address;
+el('bookmark').onclick=e=>{e.preventDefault();el('msg').textContent='按住绿色按钮，拖到浏览器上方的书签栏，再松开。'};
+el('theme').onclick=e=>{e.currentTarget.textContent=el('preview').classList.toggle('dark')?'换浅色背景':'换深色背景'};
+el('manual').onclick=()=>{el('how').open=true;el('how').scrollIntoView({block:'center'})};
+el('select').onclick=()=>{el('address').focus();el('address').select()};
+</script>
+</html>
