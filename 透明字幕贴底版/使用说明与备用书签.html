@@ -2,7 +2,7 @@
 <html lang="zh-CN" translate="no">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>透明字幕 · 停顿时保留上一句</title>
+<title>透明字幕 1.3 · 贴底版</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f7f4;color:#193830;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
@@ -51,9 +51,9 @@ footer{color:#52665d;font-size:13px;line-height:1.8;margin:13px 4px}
 @media(max-width:650px){.item{flex-wrap:wrap;gap:10px}.actions{flex-direction:row;gap:15px;margin-left:39px}.steps{padding:0 13px}header span:last-child{font-size:11px}.lead{font-size:14px}}
 </style>
 <main>
-<header><div><b class="logo">CC</b>透明字幕</div><span>Windows · Chrome / Edge</span></header>
-<h1>停顿时，保留上一句</h1>
-<p class="lead">英文和中文一起保留，等下一组双语字幕出现再切换。原来的「透明字幕.exe」可以继续用，只需换书签。</p>
+<header><div><b class="logo">CC</b>透明字幕 1.3 · 贴底版</div><span>Windows · Chrome / Edge</span></header>
+<h1>把字幕放到任务栏的空白处</h1>
+<p class="lead">按住字幕拖到屏幕最下沿，也可以右键绿色托盘图标，选「贴到当前屏幕底边」。想移开时，直接往上拖。</p>
 <section class="preview" id="preview">
   <div class="top"><span id="state">模拟停顿中</span><div class="demoActions"><button id="next">模拟下一句</button><button id="theme">换深色背景</button></div></div>
   <div class="cues"><div class="en" id="english">Do you mind if I open the window?</div><div class="zh" id="chinese" tabindex="0">你介意我把窗户打开吗？</div></div>
@@ -63,8 +63,8 @@ footer{color:#52665d;font-size:13px;line-height:1.8;margin:13px 4px}
   <div class="item">
     <div class="num">1</div>
     <div class="copy">
-      <h2>把绿色按钮拖到浏览器书签栏</h2>
-      <p>用播放 YouTube 的 Chrome 或 Edge 打开本页。按 <kbd>Ctrl + Shift + B</kbd> 可显示书签栏。更新后认准带「留句」的新书签。</p>
+      <h2>保留原来的「透明字幕·留句」书签</h2>
+      <p>新老版本共用这个书签。仅首次使用时，需要将绿色按钮拖到 Chrome 或 Edge 书签栏。按 <kbd>Ctrl + Shift + B</kbd> 可显示书签栏。</p>
       <div id="msg" role="status"></div>
     </div>
     <div class="actions">
@@ -75,22 +75,24 @@ footer{color:#52665d;font-size:13px;line-height:1.8;margin:13px 4px}
   <div class="item">
     <div class="num">2</div>
     <div class="copy">
-      <h2>保持「透明字幕.exe」运行</h2>
-      <p>如果任务栏托盘里已经有绿色双线图标，就可以直接用。还没运行时，双击原来的「透明字幕.exe」。</p>
+      <h2>退出旧版，双击「透明字幕贴底版.exe」</h2>
+      <p>右键任务栏托盘里的绿色双线图标，点「退出透明字幕」，再运行贴底版。两个版本共用本机端口 43671，一次运行一个版本即可。</p>
     </div>
   </div>
   <div class="item">
     <div class="num">3</div>
     <div class="copy">
-      <h2>回到 YouTube，点一次「透明字幕·留句」</h2>
-      <p>打开沉浸式翻译的双语字幕。新书签会接替旧书签。等第一组英文和中文都出现后，停顿和暂停时都能继续查看译文。保持视频标签页打开，再点一次新书签会断开。</p>
+      <h2>看托盘菜单第一行的连接状态</h2>
+      <p>如果已连接，等待下一句即可。若一直显示「等待 YouTube 书签」，回到视频页，确认沉浸式翻译显示中英文后，点一次书签。已经连接时再次点书签会断开。</p>
     </div>
   </div>
   <div class="item">
     <div class="num">4</div>
     <div class="copy">
-      <h2>拖英文换位置，鼠标移到中文上看译文</h2>
-      <p>在字幕上滚动滚轮调字号，按住 <kbd>Ctrl</kbd> 滚动调透明度。右键字幕可换深浅字色、调宽度或退出。单击托盘图标可暂时隐藏，再次单击恢复。</p>
+      <h2>选好屏幕和左右位置，再贴底</h2>
+      <p>按住字幕拖到目标屏幕，或用托盘的「移到屏幕」菜单切换。选「贴到当前屏幕底边」会保留横向位置。长句需要换行时会向上展开，换回短句后仍然贴底。</p>
+      <p>深色任务栏可以选「换成浅色字」。如果两行文字占的地方太大，滚轮向下调小字号。字幕能接收鼠标操作，请避开常用图标和时钟。</p>
+      <p>需要回主屏时，选「恢复显示并移回主屏幕」或再次双击贴底版程序。退出程序后，下次启动从主屏下方开始。</p>
     </div>
   </div>
 </section>
@@ -100,10 +102,11 @@ footer{color:#52665d;font-size:13px;line-height:1.8;margin:13px 4px}
 <textarea id="address" aria-label="透明字幕书签地址" readonly spellcheck="false"></textarea>
 </details>
 <details><summary>如果没看到字幕，可以这样检查</summary>
-<p>找一下系统托盘里的绿色双线图标，可能在上箭头菜单内。右键选择「预览字幕 8 秒」查看效果。字体太淡时，换一种字色或提高不透明度。若位置超出屏幕，选「移回主屏幕下方」。</p>
+<p>右键绿色托盘图标，点「高对比预览 8 秒」。此时即使有新字幕，预览也会完整显示。预览结束后将显示最新一句。若预览正常但视频没有字幕，请确认托盘菜单显示的最后收句时间。</p>
+<p>拖动英文换位置，移到中文上看译文。滚轮调字号，按住 <kbd>Ctrl</kbd> 滚动调不透明度。白底页面可以选深色字，深色桌面可以选浅色字。</p>
 <p>确认视频里的英文和中文都能正常显示。只有英文时，会保留前面最近的一组双语字幕。原来使用「透明字幕」的用户可以直接更新书签。首次使用时，浏览器可能会询问是否允许 YouTube 访问本机应用，连接需要这项权限。刷新视频页后需要重新点书签。</p>
 </details>
-<footer>再次点击新书签即可断开。右键托盘图标选择「退出透明字幕」可关闭工具。书签只向本机 127.0.0.1 发送当前字幕和连接状态，工具不录音、不保存字幕。浏览器的<a href="https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access" target="_blank" rel="noreferrer">本机访问权限</a>授予 YouTube 站点，范围可能涵盖其他本机服务。</footer>
+<footer>再次点击已连接的书签即可断开。右键托盘图标选择「退出透明字幕」可关闭工具。书签只向本机 127.0.0.1 发送当前字幕和连接状态，工具不录音、不保存字幕文件。浏览器的<a href="https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access" target="_blank" rel="noreferrer">本机访问权限</a>授予 YouTube 站点，范围可能涵盖其他本机服务。</footer>
 </main>
 <script>
 async function quietCaptions() {
